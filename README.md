@@ -1,0 +1,1 @@
+# jamoa-reyting
