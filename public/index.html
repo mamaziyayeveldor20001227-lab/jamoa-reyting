@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jamo Reyting Tizimi</title>
+<link rel="stylesheet" href="/core.css">
+<link rel="stylesheet" href="/panels.css">
+</head>
+<body>
+<canvas id="particles"></canvas>
+<nav class="nav">
+  <button class="nav-btn active" onclick="showPanel('ekran',this)">&#128250; Ekran</button>
+  <button class="nav-btn" onclick="showPanel('yoshlar',this)">&#128308; Yoshlar</button>
+  <button class="nav-btn" onclick="showPanel('liderlar',this)">&#128309; Liderlar</button>
+  <button class="nav-btn" onclick="showPanel('admin',this)">&#9881;&#65039; Admin</button>
+</nav>
+<div class="live-wrap"><span class="live-dot" id="liveDot"></span><span id="liveTxt">Ulanmoqda...</span></div>
+<div class="cong" id="cong">
+  <div class="cong-box" id="congBox">
+    <div class="cong-star">&#11088;</div>
+    <div class="cong-title" id="congJamo">YOSHLAR JAMOSI</div>
+    <div class="cong-name" id="congName">Hodim</div>
+    <div class="cong-sub">1-o'ringa chiqdi! Tabriklaymiz!</div>
+  </div>
+</div>
+<!-- EKRAN -->
+<div class="panel active" id="panel-ekran">
+  <div class="vs-header">
+    <div class="vs-wrap">
+      <div class="vs-side ys">
+        <div class="vs-jlbl">Yoshlar Jamosi</div>
+        <div class="vs-jnom" id="yNom">Yoshlar</div>
+        <div class="vs-score" id="yScore">0</div>
+        <div class="vs-sub">UMUMIY ZAKAZ</div>
+        <div class="vs-mini">
+          <span class="vm">KONV: <b id="yKonv">0%</b></span>
+          <span class="vm">&#127481;&#127471; TJ: <b id="yTj">0</b></span>
+          <span class="vm">&#127472;&#127468; QR: <b id="yQr">0</b></span>
+        </div>
+      </div>
+      <div class="vs-div">VS</div>
+      <div class="vs-side ls">
+        <div class="vs-jlbl">Liderlar Jamosi</div>
+        <div class="vs-jnom" id="lNom">Liderlar</div>
+        <div class="vs-score" id="lScore">0</div>
+        <div class="vs-sub">UMUMIY ZAKAZ</div>
+        <div class="vs-mini">
+          <span class="vm">KONV: <b id="lKonv">0%</b></span>
+          <span class="vm">&#127481;&#127471; TJ: <b id="lTj">0</b></span>
+          <span class="vm">&#127472;&#127468; QR: <b id="lQr">0</b></span>
+        </div>
+      </div>
+    </div>
+    <div style="max-width:960px;margin:0 auto 8px;padding:0 2px">
+      <div class="str-bar"><div class="str-y" id="strY" style="width:50%"></div><div class="str-l" id="strL" style="width:50%"></div></div>
+      <div class="str-lbls"><span id="strYP">50%</span><span id="strLP">50%</span></div>
+    </div>
+  </div>
+  <div class="reyting-wrap">
+    <div class="sec-title">Umumiy hodimlar reytingi</div>
+    <div class="tbl-head">
+      <div></div><div>Hodim</div>
+      <div style="text-align:center">Zakaz</div>
+      <div style="text-align:center">Lid / Konv.</div>
+      <div style="text-align:center">USP</div>
+    </div>
+    <div id="reytingBody"></div>
+  </div>
+</div>
+<!-- YOSHLAR -->
+<div class="panel" id="panel-yoshlar">
+  <div class="login-screen" id="yLogin">
+    <div class="login-card">
+      <div class="login-icon">&#128308;</div>
+      <h2>Yoshlar Paneli</h2>
+      <p>Login va parolingizni kiriting</p>
+      <div class="lf"><label>Login</label><input id="yLI"></div>
+      <div class="lf"><label>Parol</label><input type="password" id="yPI"></div>
+      <button class="login-btn" onclick="doLogin('y')">Kirish</button>
+      <div class="login-err" id="yErr"></div>
+    </div>
+  </div>
+  <div id="yDash" style="display:none">
+    <div class="dash-hdr"><div class="dash-title">&#128308; Yoshlar Dashboard</div><button class="dash-out" onclick="doLogout('y')">Chiqish</button></div>
+    <div class="dash-body"><div class="dash-sec">Hodimlar natijalari</div><div class="h-cards" id="yCards"></div></div>
+  </div>
+</div>
+<!-- LIDERLAR -->
+<div class="panel" id="panel-liderlar">
+  <div class="login-screen" id="lLogin">
+    <div class="login-card">
+      <div class="login-icon">&#128309;</div>
+      <h2>Liderlar Paneli</h2>
+      <p>Login va parolingizni kiriting</p>
+      <div class="lf"><label>Login</label><input id="lLI"></div>
+      <div class="lf"><label>Parol</label><input type="password" id="lPI"></div>
+      <button class="login-btn" onclick="doLogin('l')">Kirish</button>
+      <div class="login-err" id="lErr"></div>
+    </div>
+  </div>
+  <div id="lDash" style="display:none">
+    <div class="dash-hdr"><div class="dash-title">&#128309; Liderlar Dashboard</div><button class="dash-out" onclick="doLogout('l')">Chiqish</button></div>
+    <div class="dash-body"><div class="dash-sec">Hodimlar natijalari</div><div class="h-cards" id="lCards"></div></div>
+  </div>
+</div>
+<!-- ADMIN -->
+<div class="panel" id="panel-admin">
+  <div class="login-screen" id="aLogin">
+    <div class="login-card">
+      <div class="login-icon">&#9881;&#65039;</div>
+      <h2>Admin Panel</h2>
+      <p>Sozlamalar uchun</p>
+      <div class="lf"><label>Login</label><input id="aLI"></div>
+      <div class="lf"><label>Parol</label><input type="password" id="aPI"></div>
+      <button class="login-btn" onclick="doLogin('a')">Kirish</button>
+      <div class="login-err" id="aErr"></div>
+    </div>
+  </div>
+  <div id="aDash" style="display:none">
+    <div class="dash-hdr"><div class="dash-title">&#9881;&#65039; Admin Sozlamalari</div><button class="dash-out" onclick="doLogout('a')">Chiqish</button></div>
+    <div class="adm-body">
+      <div class="adm-sec">
+        <h3>&#127991;&#65039; Jamo nomlari</h3>
+        <div class="af"><label>Yoshlar jamo nomi</label><input id="aNY"></div>
+        <div class="af"><label>Liderlar jamo nomi</label><input id="aNL"></div>
+        <button class="adm-btn" onclick="saveNom()">Saqlash</button>
+        <div class="adm-ok" id="nomOk">Saqlandi!</div>
+      </div>
+      <div class="adm-sec">
+        <h3>&#128274; Parollar</h3>
+        <div class="af"><label>Yoshlar login</label><input id="nYL"></div>
+        <div class="af"><label>Yoshlar parol</label><input id="nYP"></div>
+        <div class="af"><label>Liderlar login</label><input id="nLL"></div>
+        <div class="af"><label>Liderlar parol</label><input id="nLP"></div>
+        <div class="af"><label>Admin login</label><input id="nAL"></div>
+        <div class="af"><label>Admin parol</label><input id="nAP"></div>
+        <button class="adm-btn" onclick="savePass()">Saqlash</button>
+        <div class="adm-ok" id="passOk">Saqlandi!</div>
+      </div>
+      <div class="adm-sec">
+        <h3>&#128309; Liderlar hodimlar</h3>
+        <ul class="llist" id="aLL"></ul>
+        <div class="add-row"><input id="nwL" placeholder="Hodim ismi"><button class="add-btn" onclick="addH('l')">+ Qoshish</button></div>
+        <div class="adm-ok" id="lHOk">Saqlandi!</div>
+      </div>
+      <div class="adm-sec">
+        <h3>&#128308; Yoshlar hodimlar</h3>
+        <ul class="llist" id="aYL"></ul>
+        <div class="add-row"><input id="nwY" placeholder="Hodim ismi"><button class="add-btn" onclick="addH('y')">+ Qoshish</button></div>
+        <div class="adm-ok" id="yHOk">Saqlandi!</div>
+      </div>
+      <div class="adm-sec">
+        <h3>&#128241; Telegram Bot</h3>
+        <div class="af"><label>Bot Token</label><input id="tgT" placeholder="1234567890:AABBcc..."></div>
+        <div class="af"><label>Chat ID</label><input id="tgC" placeholder="-1001234567890"></div>
+        <button class="adm-btn" onclick="saveTg()">Saqlash</button>
+        <button class="adm-btn" style="background:#1b5e20" onclick="testTg()">Test yuborish</button>
+        <div class="adm-ok" id="tgOk">Saqlandi!</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/app-sync.js"></script>
+<script src="/app-teams.js"></script>
+<script src="/app-admin.js"></script>
+</body>
+</html>
